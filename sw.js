@@ -1,6 +1,6 @@
 const basePath = new URL(self.registration.scope).pathname;
 const prefix = basePath === '/' ? 'comike-shell-v' : 'comitomo:' + basePath + ':shell-v';
-const releaseHash = '2427b9707dde0a3ed2a7cae88f3f154e7af7d724ae4718c77629b2d6c921eb34';
+const releaseHash = 'e431674f1031e0c11f7520d348971dd573070bb27cf782fdd08b299e6a2dfda9';
 const cacheName = prefix + (releaseHash || 'dev');
 const artworkCache = 'comike-c108-art';
 const shell = ['/', '/style.css', '/app.js', '/screen-fit.js', '/releases.js', '/outings.js', '/demo-group.js', '/provider-keys.js', '/day-plans.js', '/day-export.js', '/locale.js', '/translations.js', '/core.js', '/deployment.js', '/support.js', '/events.js', '/c108-samples.js', '/c108-data.js', '/c108-east.svg', '/c108-east7.svg', '/c108-west.svg', '/c108-south.svg', '/venue.js', '/venue-ids.js', '/venue-view.js', '/artwork.js', '/backup.js', '/zip.js', '/profile-storage.js', '/c109-data.js', '/c109-east.svg', '/c109-east7.svg', '/c109-west.svg', '/c109-south.svg', '/hinata-64.png', '/hinata-180.png', '/hinata-192.png', '/hinata-512.png', '/app.webmanifest', '/demo-covers.webp', '/demo-prints.webp', '/demo-postcards.webp'].map(path => basePath + path.slice(1));
@@ -23,7 +23,21 @@ async function installShell() {
   await cache.put(url,file);
   await self.skipWaiting();
 }
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(name=>name.startsWith(prefix) && name!==cacheName).map(name=>caches.delete(name)))).then(()=>self.clients.claim())));
+async function activateShell() {
+  const names=await caches.keys();
+  await Promise.all(names.filter(name=>name.startsWith(prefix) && name!==cacheName).map(name=>caches.delete(name)));
+  // Retire only the former built-in gallery, never user imports or other apps.
+  if (basePath==='/' && names.includes(artworkCache)) {
+    const cache=await caches.open(artworkCache);
+    for (const key of await cache.keys()) {
+      const url=new URL(key.url);
+      if (url.origin===self.location.origin && url.pathname.startsWith('/api/c108-art/')) await cache.delete(key);
+    }
+    if (!(await cache.keys()).length) await caches.delete(artworkCache);
+  }
+  await self.clients.claim();
+}
+self.addEventListener('activate',event=>event.waitUntil(activateShell()));
 self.addEventListener('fetch',event=>{
   if (event.request.method!=='GET') return;
   const url=new URL(event.request.url);
@@ -31,16 +45,6 @@ self.addEventListener('fetch',event=>{
   const path = url.pathname === basePath+'index.html' ? basePath : url.pathname;
   if (shell.includes(path)) {
     event.respondWith(caches.open(cacheName).then(async cache=>(await cache.match(path)) || fetch(event.request)));
-  } else if (basePath === '/' && /^\/api\/c108-art\/[\w-]+$/.test(url.pathname)) {
-    event.respondWith(caches.open(artworkCache).then(async cache=>{
-      const saved=await cache.match(url.pathname);
-      if (saved) return saved;
-      const response=await fetch(event.request);
-      if (response.ok && response.headers.get('Content-Type')?.startsWith('image/')) {
-        event.waitUntil(cache.put(url.pathname,response.clone()).catch(()=>{}));
-      }
-      return response;
-    }));
   }
 });
 self.addEventListener('notificationclick',event=>{
