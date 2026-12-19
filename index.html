@@ -1,26 +1,26 @@
 <!doctype html>
-<html data-local-demo lang="ja">
+<html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=auto">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" media="(display-mode: standalone)" content="#ffffff">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta name="description" content="C109のサークルリスト、共同購入、当日の巡回ルートと精算。">
-  <title>コミとも · C109</title>
-  <link rel="icon" href="./hinata-64.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="./hinata-180.png" sizes="180x180">
-  <link rel="manifest" href="./app.webmanifest">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>コミとも｜公開体験版に移動します</title>
+  <link rel="canonical" href="https://ggxxslash-xjx.github.io/comitomo-try/?event=C109&amp;lang=ja">
+  <script>
+    const query = new URLSearchParams(location.search);
+    const target = new URL('/comitomo-try/', location.origin);
+    target.searchParams.set('event', query.get('event') === 'C108' ? 'C108' : 'C109');
+    const language = query.get('lang');
+    target.searchParams.set('lang', ['ja', 'en', 'zh', 'zh-TW', 'ko'].includes(language) ? language : 'ja');
+    const mode = query.get('import');
+    if (target.searchParams.get('event') === 'C109' && ['post', 'menu'].includes(mode)) {
+      target.searchParams.set('import', mode);
+    }
+    window.addEventListener('load', () => location.replace(target.href), { once: true });
+  </script>
+  <meta http-equiv="refresh" content="3;url=/comitomo-try/?event=C109&amp;lang=ja">
 </head>
 <body>
-  <div id="app"></div>
-  <dialog id="dialog"></dialog>
-  <dialog id="cover-preview" aria-labelledby="cover-preview-title"></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <noscript>コミともを使うには JavaScript を有効にしてください。</noscript>
+  <p><a href="/comitomo-try/?event=C109&amp;lang=ja">コミとも（非公式）の公開体験版を開く</a></p>
 </body>
 </html>

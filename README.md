@@ -1,7 +1,11 @@
-# コミとも · Local demo
+# コミとも（非公式）
 
-[Open the Comic Market planner](https://ggxxslash-xjx.github.io/comitomo-demo/)
+[公開体験版を開く](https://ggxxslash-xjx.github.io/comitomo-try/?event=C109&lang=ja)
 
-Start in a fictional four-member group with 36 circles and 72 items per edition. Change quantities and buyers, compare routes, record purchases, check off handoffs, or export a ZIP backup. The demo saves your changes in this browser. X search, GPT menu analysis and cropping, and live stock checks require a self-hosted deployment with server-side X and OpenAI credentials. Group sharing and sync require a backend.
+以前のリンクは公開体験版に自動で移動します。
 
-Original code by XJX is available under the [MIT license](LICENSE). Venue layouts and booth locations are based on official Comic Market Committee materials. Follow event staff instructions on site. [C108 map](https://www.comiket.co.jp/info-c/C108/C108AppealEnclosure.pdf) · [C109 map](https://www.comiket.co.jp/info-c/C109/C109AppealEnclosure.pdf) · [Circle.ms catalog format](https://docs.circle.ms/webcatalog/ctn/developer/003.html) · [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+This Pages site only redirects existing links. Publish application updates to
+[comitomo-try](https://github.com/ggxxslash-xjx/comitomo-try) and keep the redirect
+and worker retirement script here. Do not replace this entry point with the static demo build.
+
+[Source code](https://github.com/ggxxslash-xjx/comitomo) · [MIT license](LICENSE)
